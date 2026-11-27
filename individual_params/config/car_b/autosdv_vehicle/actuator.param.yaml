@@ -20,6 +20,12 @@
     reverse_arm_pwm: 355
     # forward_hold_pwm: not measured
 
+    # Wheel speed check: 3 s instead of the default 1 s. Lab 3, 2026-11-26:
+    # at ~410 the car starts slowly, and a creep under ~0.055 m/s (one marker,
+    # 2.7 cm, per the estimator's 0.5 s timeout) reads 0, so the 1 s check
+    # latched before the hall sensor saw motion. Still stops a dead sensor.
+    wheel_speed_check_time: 3.0
+
     ## Steering: centre 400. Higher PWM = RIGHT turn on this car, lower = LEFT
     # (Lab 2 run lab2_uturn_3, 2026-10-27: a right command drove 445 and the
     # car turned right). Ends measured 2026-10-27 on a stand with
