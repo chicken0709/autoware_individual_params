@@ -1,12 +1,20 @@
-# Car C: COPIED FROM config/default/autosdv_sensor_kit/imu_corrector.param.yaml, NOT MEASURED
-# ON THIS CAR. Each instance starts from the kit default; replace these
-# values with car C's own once measured, and do not trust them before.
+# Car C: gyro offsets ZERO, on purpose. The IMU is the ZED X Mini's
+# (/sensing/camera/zedxm/imu/data), and the ZED SDK already removes the gyro
+# bias from that topic with its own estimate, made after the camera opens. A
+# fixed offset here can only be wrong for some session:
+#   2026-12-16 11:0x, S/N 51152367, car stationary: z read +0.0999 rad/s (the
+#     SDK's estimate was off); an offset of 0.0999 was written here.
+#   2026-12-16 11:40, same camera, same car, after a restart: z read -0.0001,
+#     so that offset turned the pose at -0.100 rad/s instead.
+# If the pose turns with the car standing still, the SDK's estimate is off for
+# that session: reopen the camera (restart the stack) with the car still,
+# rather than writing an offset here. The stddevs are the kit default's.
 #
 /**:
   ros__parameters:
     angular_velocity_stddev_xx: 0.00339
     angular_velocity_stddev_yy: 0.00339
     angular_velocity_stddev_zz: 0.00339
-    angular_velocity_offset_x: -0.005799
-    angular_velocity_offset_y: -0.007148
-    angular_velocity_offset_z: -0.001499
+    angular_velocity_offset_x: 0.0
+    angular_velocity_offset_y: 0.0
+    angular_velocity_offset_z: 0.0
