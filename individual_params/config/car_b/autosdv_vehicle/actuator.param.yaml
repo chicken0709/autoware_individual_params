@@ -26,13 +26,13 @@
     # latched before the hall sensor saw motion. Still stops a dead sensor.
     wheel_speed_check_time: 3.0
 
-    ## Steering: centre 400. Higher PWM = RIGHT turn on this car, lower = LEFT
+    ## Steering: centre 405 (was 400, re-centred 2026-12-18). Higher PWM = RIGHT turn on this car, lower = LEFT
     # (Lab 2 run lab2_uturn_3, 2026-10-27: a right command drove 445 and the
     # car turned right). Ends measured 2026-10-27 on a stand with
     # keyboard_pwm_control: the wheels reach the joystick's lock at 330 and
     # 470 (-70/+70 counts); 355..445 before, which could not make the
     # lab2_uturn's 1.1 m radius.
-    init_steer: 400
+    init_steer: 405
     min_steer: 330
     max_steer: 470
 

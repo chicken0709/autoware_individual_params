@@ -2,11 +2,18 @@
 # ON THIS CAR. Each instance starts from the kit default; replace these
 # values with car B's own once measured, and do not trust them before.
 #
+#
+# z and pitch: estimated 2026-12-17 from the floor in an empty-lane frame of
+# lab3/bags/person_2026_12_17-08_13_55 (plane fit, 1.1 cm rms): the floor is 0.32 m below
+# the Robin-W and tilted 3.0 deg (sensor nose down), so base_link sits on the floor as
+# Autoware expects. With z 0 the ground filter took a person's legs at 1 m for floor.
+# Hand-measured: Robin-W ~0.20 m above the axle (~0.25 m above the floor); the 7 cm
+# difference is unexplained. x (rear axle to sensor) is still unmeasured.
 base_link:
   sensor_kit_base_link:
     x: 0.0
     y: 0.0
-    z: 0.0
+    z: 0.32
     roll: 0.0
-    pitch: 0.0
+    pitch: 0.052
     yaw: 0.0

@@ -2,7 +2,8 @@
 # (kp_speed, ki_speed, kd_speed, integral_limit, ...) and the ESC dead-band
 # compensation (esc_deadzone_compensation, drive_floor_pwm). The vehicle
 # interface loads it after this car's actuator.param.yaml; speed_controller_params
-# on the command line still overrides it. Empty: actuator.yaml's gains, no
-# compensation -- this car is not tuned yet.
+# on the command line still overrides it. Unset keys keep actuator.yaml's values.
 /**:
-  ros__parameters: {}
+  ros__parameters:
+    ki_speed: 6.0          # actuator.yaml default 10.0
+    integral_limit: 30.0   # actuator.yaml default 50.0 (PWM units)
